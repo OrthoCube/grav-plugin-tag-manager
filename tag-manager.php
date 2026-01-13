@@ -108,7 +108,13 @@ class TagManagerPlugin extends Plugin
 
                 foreach ($collection as $page) {
                     $taxonomy = $page->taxonomy();
-                    $index = array_search($from, $taxonomy[$tax]);
+                  
+                    if (!isset($taxonomy[$tax]) || !is_array($taxonomy[$tax])) {
+                    continue;
+                    }
+                    
+                    $index = array_search($from, $taxonomy[$tax], true);
+
                     if ($index !== false) {
                         $taxonomy[$tax][$index] = $to;
                         $page->taxonomy($taxonomy);
